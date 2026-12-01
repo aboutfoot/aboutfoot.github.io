@@ -1,0 +1,35 @@
+# 어바웃풋 AboutFoot - 검색엔진과 AI 검색 크롤러 모두 허용
+User-agent: *
+Allow: /
+
+# OpenAI (ChatGPT 검색 / 학습)
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: GPTBot
+Allow: /
+
+# Google (Gemini / AI 개요)
+User-agent: Googlebot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+# Microsoft Bing (Copilot, ChatGPT 검색 보조 색인)
+User-agent: Bingbot
+Allow: /
+
+# Naver / Daum
+User-agent: Yeti
+Allow: /
+User-agent: Daumoa
+Allow: /
+
+# Perplexity / Anthropic
+User-agent: PerplexityBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+
+Sitemap: https://aboutfoot.github.io/sitemap.xml

@@ -1,0 +1,83 @@
+[
+ {
+  "slug": null,
+  "url": "https://aboutfoot.github.io/problem-foot-care.html",
+  "title": "문제성발관리 총정리",
+  "desc": "종류, 원인, 관리 과정, 병원이 먼저인 경우, 좋은 샵 고르는 7가지 기준",
+  "img": "assets/img/case-thicknail.jpg",
+  "cat": "가이드",
+  "date": "2026-12-01"
+ },
+ {
+  "slug": null,
+  "url": "https://aboutfoot.github.io/foot-cosmetics.html",
+  "title": "발화장품 고르는 법과 하루 15초 루틴",
+  "desc": "발 피부가 다른 이유와 발을 위한 화장품 고르는 6가지 기준",
+  "img": "assets/img/products-2step.jpg",
+  "cat": "가이드",
+  "date": "2026-12-01"
+ },
+ {
+  "slug": "ingrown-toenail.html",
+  "url": "https://aboutfoot.github.io/column/ingrown-toenail.html",
+  "title": "내성발톱, 아파서 더 깊이 깎고 계신가요?",
+  "desc": "내성발톱이 생기는 원인, 집에서 깎는 올바른 방법, 관리샵과 병원을 구분하는 기준을 창원 마산 문제성발관리 어바웃풋 로라원장이 정리했습니다.",
+  "img": "assets/img/case-ingrown.jpg",
+  "cat": "내성발톱",
+  "date": "2026-12-01"
+ },
+ {
+  "slug": "thick-toenail.html",
+  "url": "https://aboutfoot.github.io/column/thick-toenail.html",
+  "title": "두껍고 들뜬 발톱, 왜 생기고 어떻게 관리할까요?",
+  "desc": "발톱이 두꺼워지고 누렇게 들뜨는 이유, 혼자 깎으면 안 되는 이유, 피부과와 문제성발관리샵의 역할 차이를 정리했습니다.",
+  "img": "assets/img/case-thicknail.jpg",
+  "cat": "두꺼운 발톱",
+  "date": "2026-12-01"
+ },
+ {
+  "slug": "corn-callus.html",
+  "url": "https://aboutfoot.github.io/column/corn-callus.html",
+  "title": "티눈과 굳은살, 무엇이 다르고 어떻게 관리할까요?",
+  "desc": "콕 찌르는 티눈과 넓게 딱딱한 굳은살의 차이, 생기는 원인, 집에서 뜯거나 칼로 깎으면 안 되는 이유와 재발을 줄이는 습관을 정리했습니다.",
+  "img": "assets/img/case-corn.jpg",
+  "cat": "티눈 · 굳은살",
+  "date": "2026-12-01"
+ },
+ {
+  "slug": "heel-crack.html",
+  "url": "https://aboutfoot.github.io/column/heel-crack.html",
+  "title": "갈라진 뒤꿈치, 각질 제거보다 중요한 것",
+  "desc": "뒤꿈치 각질이 생기고 갈라지는 이유, 각질 제거를 자주 하면 안 되는 이유, 갈라짐을 줄이는 보습 루틴과 관리 주기를 정리했습니다.",
+  "img": "assets/img/case-heel.jpg",
+  "cat": "뒤꿈치 각질",
+  "date": "2026-12-01"
+ },
+ {
+  "slug": "parents-feet.html",
+  "url": "https://aboutfoot.github.io/column/parents-feet.html",
+  "title": "부모님 발톱, 깎아드리기 겁날 때",
+  "desc": "허리를 숙이기 어려워 길게 자란 부모님 발톱, 두꺼워진 발톱과 각질을 어떻게 관리해야 하는지, 당뇨가 있을 때 주의할 점을 정리했습니다.",
+  "img": "assets/img/case-parents.jpg",
+  "cat": "부모님 발",
+  "date": "2026-12-01"
+ },
+ {
+  "slug": "where-to-go.html",
+  "url": "https://aboutfoot.github.io/column/where-to-go.html",
+  "title": "발이 아플 때, 어디로 가야 할까요?",
+  "desc": "내성발톱, 두꺼운 발톱, 티눈, 뒤꿈치 각질이 생겼을 때 피부과, 정형외과, 문제성발관리샵, 일반 네일샵 중 어디로 가야 하는지 증상별로 정리했습니다.",
+  "img": "assets/img/shop-chair.jpg",
+  "cat": "문제성발관리",
+  "date": "2026-12-01"
+ },
+ {
+  "slug": "foot-cosmetics-vs-body-lotion.html",
+  "url": "https://aboutfoot.github.io/column/foot-cosmetics-vs-body-lotion.html",
+  "title": "발에 바디로션, 발라도 될까요?",
+  "desc": "바디로션, 핸드크림, 풋크림, 발 전용 미스트와 로션은 무엇이 다를까요. 발 피부의 특징과 함께 발화장품을 따로 쓰면 좋은 이유를 정리했습니다.",
+  "img": "assets/img/nature-2step-c.jpg",
+  "cat": "발화장품",
+  "date": "2026-12-01"
+ }
+]

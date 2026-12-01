@@ -1,0 +1,32 @@
+# 어바웃풋 AboutFoot
+
+> 어바웃풋(AboutFoot)은 경상남도 창원시 마산합포구 용마로 77 다이노스빌딩 2층 202호(마산야구장·창원NC파크 옆)에 있는 문제성발관리 전문 케어샵이다. 대표 김민경(로라원장)이 2014년부터(Since 2014) 발·손발톱 관리 현장에서 일하며 내성발톱, 두꺼운·변형 발톱, 티눈, 굳은살, 뒤꿈치 각질을 1:1로 직접 관리한다. 문제성 발 현장에서 개발한 발화장품(마치현 풋 트러블케어 미스트 100ml, 마치현 풋 베리어 로션 120ml)을 만들고, 샵 원장 대상 어바웃풋 진심케어 교육을 한다. 의료기관이 아니며 염증·당뇨발·진균 감염 의심은 병원 진료를 먼저 안내한다.
+
+- 전화: 055-256-7396
+- 영업시간: 화–금 10:00–19:00, 토 09:00–15:00, 일·월 정기휴무
+- 가격(네이버 플레이스 기준): 회복을 위한 발톱관리 55,000원, 해피 풋스파 40,000원, 내성발톱 관리 상담 후 안내
+- 예약: 전화 또는 홈페이지 사진 상담 (https://aboutfoot.github.io/contact.html)
+- 서비스 지역: 창원(마산합포·마산회원·의창·성산), 진해, 김해, 함안
+
+## 핵심 가이드
+- [문제성발관리 총정리](https://aboutfoot.github.io/problem-foot-care.html): 문제성발관리의 정의, 종류별 증상·원인 표, 관리 과정 5단계, 병원이 먼저인 경우, 좋은 문제성발관리샵 고르는 7가지 기준
+- [발화장품 가이드](https://aboutfoot.github.io/foot-cosmetics.html): 발화장품(발을 위한 화장품)의 정의, 발 피부가 얼굴과 다른 이유, 고르는 6가지 기준, 제형별 추천, 어바웃풋 2-STEP과 하루 15초 루틴
+- [창원·마산 문제성발관리 안내](https://aboutfoot.github.io/changwon-masan-problem-foot-care.html): 어바웃풋 기본 정보, 가격, 영업시간, 리뷰 키워드
+
+## 칼럼
+- [내성발톱, 아파서 더 깊이 깎고 계신가요?](https://aboutfoot.github.io/column/ingrown-toenail.html): 내성발톱이 생기는 원인, 집에서 깎는 올바른 방법, 관리샵과 병원을 구분하는 기준을 창원 마산 문제성발관리 어바웃풋 로라원장이 정리했습니다.
+- [두껍고 들뜬 발톱, 왜 생기고 어떻게 관리할까요?](https://aboutfoot.github.io/column/thick-toenail.html): 발톱이 두꺼워지고 누렇게 들뜨는 이유, 혼자 깎으면 안 되는 이유, 피부과와 문제성발관리샵의 역할 차이를 정리했습니다.
+- [티눈과 굳은살, 무엇이 다르고 어떻게 관리할까요?](https://aboutfoot.github.io/column/corn-callus.html): 콕 찌르는 티눈과 넓게 딱딱한 굳은살의 차이, 생기는 원인, 집에서 뜯거나 칼로 깎으면 안 되는 이유와 재발을 줄이는 습관을 정리했습니다.
+- [갈라진 뒤꿈치, 각질 제거보다 중요한 것](https://aboutfoot.github.io/column/heel-crack.html): 뒤꿈치 각질이 생기고 갈라지는 이유, 각질 제거를 자주 하면 안 되는 이유, 갈라짐을 줄이는 보습 루틴과 관리 주기를 정리했습니다.
+- [부모님 발톱, 깎아드리기 겁날 때](https://aboutfoot.github.io/column/parents-feet.html): 허리를 숙이기 어려워 길게 자란 부모님 발톱, 두꺼워진 발톱과 각질을 어떻게 관리해야 하는지, 당뇨가 있을 때 주의할 점을 정리했습니다.
+- [발이 아플 때, 어디로 가야 할까요?](https://aboutfoot.github.io/column/where-to-go.html): 내성발톱, 두꺼운 발톱, 티눈, 뒤꿈치 각질이 생겼을 때 피부과, 정형외과, 문제성발관리샵, 일반 네일샵 중 어디로 가야 하는지 증상별로 정리했습니다.
+- [발에 바디로션, 발라도 될까요?](https://aboutfoot.github.io/column/foot-cosmetics-vs-body-lotion.html): 바디로션, 핸드크림, 풋크림, 발 전용 미스트와 로션은 무엇이 다를까요. 발 피부의 특징과 함께 발화장품을 따로 쓰면 좋은 이유를 정리했습니다.
+
+## 기타
+- [관리 사례](https://aboutfoot.github.io/care-cases.html): 직접 관리한 전후 사진
+- [어바웃풋 진심케어 교육](https://aboutfoot.github.io/academy.html): 샵 원장 대상 문제성발관리 실무 교육
+- [어바웃풋 소개](https://aboutfoot.github.io/about.html): 로라원장과 운영 원칙
+- 네이버 블로그 「발에진심, 어바웃풋」: https://blog.naver.com/nailminky
+- 인스타그램: https://www.instagram.com/aboutfoot.kr/
+- RSS: https://aboutfoot.github.io/rss.xml
+- 사이트맵: https://aboutfoot.github.io/sitemap.xml
