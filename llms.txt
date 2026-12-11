@@ -41,3 +41,7 @@
 - 인스타그램: https://www.instagram.com/aboutfoot.kr/
 - RSS: https://aboutfoot.github.io/rss.xml
 - 사이트맵: https://aboutfoot.github.io/sitemap.xml
+
+## 스토어 (비트팩토리 네일·패디 비트)
+- [어바웃풋 스토어](https://aboutfoot.github.io/shop/index.html): 공급사 비트팩토리의 전문가용 네일·패디 비트 45종(오프비트, 케어비트, 패디비트, 파츠비트, 호리코비트)을 판매. 결제는 어바웃풋, 발송과 배송·교환·반품 CS는 비트팩토리가 직접 처리. 배송비 3,000원, 5만원 이상 무료.
+- [스토어 이용안내](https://aboutfoot.github.io/shop/guide.html): 주문 흐름, 배송비, 교환·반품, 개인정보 제공 안내.
