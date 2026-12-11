@@ -14,13 +14,13 @@
     if (ev) ev.preventDefault();
     KEY = $('#pkey').value.trim() || KEY;
     if (!KEY) return;
-    toast('불러오는 중...');
+    if (!$('#pc-msg').textContent) toast('불러오는 중...');
     call({ action: 'partner.list' }).then(function (d) {
       DATA = d; sessionStorage.setItem('afs_pkey', KEY);
       $('#login').style.display = 'none'; $('#pc').style.display = '';
       $('#who').textContent = d.role === 'admin' ? '어바웃풋 관리자' : '비트팩토리 파트너센터';
       $$('.admin-only').forEach(function (e) { e.style.display = d.role === 'admin' ? '' : 'none'; });
-      toast('');
+      if ($('#pc-msg').textContent === '불러오는 중...') toast('');
       draw();
     }).catch(function (e) { toast(e.message, true); sessionStorage.removeItem('afs_pkey'); $('#login').style.display = ''; $('#pc').style.display = 'none'; });
   }
