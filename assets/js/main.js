@@ -1,5 +1,84 @@
 /* 어바웃풋 AboutFoot - 공통 스크립트 */
 (function(){
+  /* ===== 팝업 · 간편상담 · 퀵메뉴 (가연·듀오식 UI) ===== */
+  var BASE=window.AF_BASE||'', P=location.pathname, isShop=/\/shop\//.test(P);
+  var isHome=/^\/(index\.html)?$/.test(P), isTest=/\/foot-test\//.test(P), isContact=/contact\.html$/.test(P);
+  function el(h){var d=document.createElement('div');d.innerHTML=h.trim();return d.firstChild;}
+  function today(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+  function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function lastQuiz(){try{return JSON.parse(lsGet('af_quiz_last')||'null')}catch(e){return null}}
+  var CH=['내성발톱','두꺼운 발톱','티눈·굳은살','뒤꿈치 각질','부모님 발','발화장품 문의','기타'];
+  var openModal=null;
+  function closeAny(){if(openModal){openModal.classList.remove('show');document.body.classList.remove('af-lock');var m=openModal;openModal=null;setTimeout(function(){m.style.display='none'},250);}}
+  function show(m){if(openModal&&openModal!==m)closeAny();m.style.display='flex';requestAnimationFrame(function(){m.classList.add('show')});document.body.classList.add('af-lock');openModal=m;var f=m.querySelector('[data-close]');if(f)f.focus({preventScroll:true});}
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAny();});
+
+  // 간편 상담 모달
+  var lead=el('<div class="af-modal" id="af-lead" role="dialog" aria-modal="true" aria-labelledby="af-lead-t" style="display:none"><div class="af-dim" data-close></div><div class="af-box af-lead-box"><button type="button" class="af-x" data-close aria-label="닫기">×</button>'+
+   '<span class="eyebrow">Quick Consult</span><h3 id="af-lead-t">간편 상담 신청</h3><p class="af-sub">성함과 연락처만 남겨주세요. 로라원장이 영업시간 안에 직접 연락드립니다.</p>'+
+   '<form class="lead-form af-lead-form" novalidate><div class="hp"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>'+
+   '<div class="af-quiz-note" style="display:none"></div>'+
+   '<div class="form-row"><label class="lb">어떤 고민이세요?</label><div class="chips">'+CH.map(function(c){return '<label><input type="checkbox" name="concern" value="'+c+'"><span>'+c+'</span></label>'}).join('')+'</div></div>'+
+   '<div class="af-2"><div class="form-row"><label class="lb">성함 <i>*</i></label><input type="text" name="name_" placeholder="홍길동" autocomplete="name"></div><div class="form-row"><label class="lb">연락처 <i>*</i></label><input type="tel" name="phone" placeholder="010-0000-0000" autocomplete="tel"></div></div>'+
+   '<div class="form-row"><label class="lb">연락 받기 편한 시간</label><select name="time"><option>언제든 괜찮아요</option><option>오전 (10–12시)</option><option>오후 (12–15시)</option><option>늦은 오후 (15–19시)</option></select></div>'+
+   '<input type="hidden" name="type_" value="간편 상담(팝업)"><textarea name="message" hidden></textarea>'+
+   '<label class="agree"><input type="checkbox" name="agree"> <span>상담을 위한 개인정보(성함, 연락처) 수집·이용과 접수 안내 문자 발송에 동의합니다. 상담 종료 후 1년 뒤 파기합니다. <a href="'+BASE+'privacy.html" target="_blank">자세히</a></span></label>'+
+   '<button type="submit" class="btn btn-green" style="width:100%;margin-top:16px">상담 신청하기</button><p class="form-msg"></p>'+
+   '<p class="af-alt">발 사진도 보내고 싶으시면 <a href="'+BASE+'contact.html#form">사진 상담</a> · 급하시면 <a href="tel:055-256-7396">055-256-7396</a></p></form></div></div>');
+  document.body.appendChild(lead);
+  lead.addEventListener('click',function(e){if(e.target.hasAttribute('data-close'))closeAny();});
+  function openLead(o){
+    o=o||{};var lq=lastQuiz(),f=lead.querySelector('form'),note=lead.querySelector('.af-quiz-note');
+    var txt=o.note||(lq&&Date.now()-lq.at<864e5?lq.summary:'');var c=o.c||(lq&&!o.note?lq.c:'');
+    if(txt){note.style.display='block';note.innerHTML='<b>함께 전달돼요</b> '+txt.replace(/</g,'&lt;');f.message.value='[발 테스트] '+txt;}else{note.style.display='none';f.message.value='';}
+    if(c){f.querySelectorAll('input[name=concern]').forEach(function(i){if(i.value===c)i.checked=true});}
+    show(lead);
+  }
+
+  // 메인 진입 팝업 (오늘 하루 보지 않기)
+  function entryPopup(){
+    if(lsGet('af_pop_hide')===today()||sessionStorage.getItem('af_pop_seen'))return;
+    var m=el('<div class="af-modal af-entry" role="dialog" aria-modal="true" aria-labelledby="af-pop-t" style="display:none"><div class="af-dim" data-close></div><div class="af-box af-pop-box">'+
+      '<div class="af-pop-top"><span class="eyebrow" style="color:#e8cf9f">AboutFoot Foot Test</span><h3 id="af-pop-t">내 발, 100점 만점에<br><em>몇 점일까요?</em></h3><p>10가지 질문, 1분이면 충분합니다.<br>가장 먼저 신경 쓸 부분까지 알려드려요.</p>'+
+      '<a class="btn btn-gold" href="'+BASE+'foot-test/foot-score.html">1분 발 건강 테스트 시작</a></div>'+
+      '<div class="af-pop-list"><a href="'+BASE+'foot-test/ingrown-risk.html"><b>내성발톱 위험도</b><small>8문항</small></a><a href="'+BASE+'foot-test/ox-quiz.html"><b>발 상식 OX 퀴즈</b><small>8문제</small></a><a href="'+BASE+'foot-test/parents-feet.html"><b>부모님 발 체크</b><small>7문항</small></a></div>'+
+      '<div class="af-pop-ev"><b>첫 방문 이벤트</b> 사진 상담 후 방문하시는 분께 작은 감사 이벤트를 준비해 두었어요. <button type="button" class="af-pop-lead">간편 상담 신청 →</button></div>'+
+      '<div class="af-pop-foot"><label><input type="checkbox" class="af-pop-today"> 오늘 하루 보지 않기</label><button type="button" data-close>닫기</button></div></div></div>');
+    document.body.appendChild(m);
+    m.addEventListener('click',function(e){if(e.target.hasAttribute('data-close')){if(m.querySelector('.af-pop-today').checked)lsSet('af_pop_hide',today());sessionStorage.setItem('af_pop_seen','1');closeAny();}});
+    m.querySelector('.af-pop-lead').onclick=function(){sessionStorage.setItem('af_pop_seen','1');openLead();};
+    m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){sessionStorage.setItem('af_pop_seen','1')})});
+    setTimeout(function(){if(!openModal)show(m)},900);
+  }
+
+  // 퀵메뉴(PC 오른쪽) + 하단 바(모바일)
+  function quick(){
+    document.body.classList.add('af-ui');
+    var qm=el('<aside class="af-quick" aria-label="빠른 메뉴"><a class="q-test" href="'+BASE+'foot-test/index.html"><i>✓</i>발 테스트</a><button type="button" class="q-lead"><i>✎</i>간편 상담</button><a href="'+BASE+'contact.html#form"><i>▣</i>사진 상담</a><a href="tel:055-256-7396"><i>☎</i>전화 상담</a><a href="https://m.place.naver.com/nailshop/36297931/home" target="_blank" rel="noopener"><i>⌖</i>오시는 길</a><button type="button" class="q-top"><i>↑</i>TOP</button></aside>');
+    var bar=el('<nav class="af-bar" aria-label="빠른 상담"><a href="tel:055-256-7396">전화</a><a href="'+BASE+'foot-test/index.html">발 테스트</a><button type="button" class="b-lead">간편 상담 신청</button></nav>');
+    document.body.appendChild(qm);document.body.appendChild(bar);
+    qm.querySelector('.q-lead').onclick=function(){openLead()};bar.querySelector('.b-lead').onclick=function(){openLead()};
+    qm.querySelector('.q-top').onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};
+    var on=false;window.addEventListener('scroll',function(){var v=window.scrollY>400;if(v!==on){on=v;qm.classList.toggle('on',v)}},{passive:true});
+  }
+
+  // 칼럼·안내 페이지: 테스트 권유 토스트 (세션 1회)
+  function toast(){
+    if(isHome||isTest||isContact||sessionStorage.getItem('af_toast'))return;
+    var col=/\/column\//.test(P);
+    var t=el('<div class="af-toast" role="status"><button type="button" class="af-x" aria-label="닫기">×</button><span class="eyebrow">1분 발 테스트</span><b>'+(col?'읽고 나니 내 발이 궁금해지셨나요?':'내 발, 몇 점일까요?')+'</b><p>'+(col?'발 상식 OX 퀴즈 8문제, 몇 개나 맞히실까요?':'10가지 질문으로 지금 내 발 상태를 점수로 보여드려요.')+'</p><a class="btn btn-gold" href="'+BASE+'foot-test/'+(col?'ox-quiz':'foot-score')+'.html">테스트 하러 가기</a></div>');
+    var fired=false;function go(){if(fired||openModal)return;fired=true;sessionStorage.setItem('af_toast','1');document.body.appendChild(t);requestAnimationFrame(function(){t.classList.add('show')});}
+    t.querySelector('.af-x').onclick=function(){t.classList.remove('show')};
+    setTimeout(go,25000);
+    window.addEventListener('scroll',function(){if(window.scrollY>(document.body.scrollHeight-window.innerHeight)*0.55)go();},{passive:true});
+  }
+
+  if(!isShop){quick();toast();if(isHome)entryPopup();}
+  window.AFUI={openLead:openLead,close:closeAny};
+  document.querySelectorAll('[data-open-lead]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();openLead({c:b.getAttribute('data-c')||''})})});
+  // 테스트 결과를 상담 폼에 자동으로 붙이기
+  try{if(/from=quiz/.test(location.search)){var lq0=lastQuiz();if(lq0){document.querySelectorAll('form.lead-form:not(.af-lead-form) textarea[name=message]').forEach(function(ta){if(!ta.value)ta.value='[발 테스트] '+lq0.summary+'\n'})}}}catch(e){}
   // 모바일 메뉴
   var mb=document.querySelector('.menu-btn'), nav=document.querySelector('nav.gnb');
   if(mb&&nav){mb.addEventListener('click',function(){nav.classList.toggle('open')});}
