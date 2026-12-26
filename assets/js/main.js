@@ -39,17 +39,21 @@
   // 나가려고 할 때 한 번 띄우는 팝업 (세션당 1회, 오늘 하루 보지 않기)
   function exitPopup(){
     if(isContact||lsGet('af_exit_hide')===today()||sessionStorage.getItem('af_exit_seen'))return;
-    var m=el('<div class="af-modal af-entry af-exit" role="dialog" aria-modal="true" aria-labelledby="af-exit-t" style="display:none"><div class="af-dim" data-close></div><div class="af-box af-pop-box">'+
-      '<button type="button" class="af-x" data-close aria-label="닫기">×</button>'+
-      '<div class="af-pop-top"><span class="eyebrow" style="color:#f3f7d2">발에 진심, 어바웃풋</span><h3 id="af-exit-t">당신을 사랑합니다.<br><em>제가 무엇을 기여할 수 있을까요?</em></h3><p>발 사진 한 장이면 충분합니다.<br>로라원장이 직접 보고 답해드립니다.</p><p class="af-exit-cp">지금 상담 신청하면 <b>첫 관리 5,000원 할인쿠폰</b></p>'+
-      '<a class="btn btn-red" href="'+BASE+'contact.html#form">사진으로 상담하기</a></div>'+
-      '<div class="af-pop-list"><a href="'+BASE+'foot-test/index.html"><b>1분 발 테스트</b><small>5문항</small></a><a href="#" class="af-exit-lead"><b>간편 상담</b><small>연락처만</small></a><a href="tel:055-256-7396"><b>전화 상담</b><small>055-256-7396</small></a></div>'+
-      '<p class="af-exit-info">화–금 10:00–19:00 · 토 09:00–15:00 · 일·월 휴무<br>마산야구장 옆 다이노스빌딩 2층</p>'+
-      '<div class="af-pop-foot"><label><input type="checkbox" class="af-pop-today"> 오늘 하루 보지 않기</label><button type="button" data-close>닫기</button></div></div></div>');
+    var m=el('<div class="af-modal af-entry af-exit af-exit2" role="dialog" aria-modal="true" aria-labelledby="af-exit-t" style="display:none"><div class="af-dim" data-close></div><div class="af-box fx-box" style="background-image:url('+BASE+'assets/img/nature-2step-a.jpg)">'+
+      '<button type="button" class="fx-x" data-close aria-label="닫기">×</button>'+
+      '<div class="fx-in"><span class="fx-k">FIRST VISIT COUPON</span><h3 id="af-exit-t">첫 관리<br>5,000원 할인</h3><p class="fx-love">당신을 사랑합니다. 제가 무엇을 기여할 수 있을까요?</p>'+
+      '<form class="lead-form fx-form" novalidate><div class="hp"><input type="text" name="website" tabindex="-1" autocomplete="off"></div><span class="af-cp-badge" hidden></span>'+
+      '<input type="hidden" name="type_" value="나가기 팝업 쿠폰"><textarea name="message" hidden></textarea>'+
+      '<input class="fx-hide" type="text" name="name_" placeholder="성함" autocomplete="name" aria-label="성함">'+
+      '<input class="fx-hide" type="tel" name="phone" placeholder="연락처 (010-0000-0000)" autocomplete="tel" aria-label="연락처">'+
+      '<label class="fx-agree fx-hide"><input type="checkbox" name="agree"> <span>상담을 위한 성함·연락처 수집·이용에 동의합니다. 1년 뒤 파기. <a href="'+BASE+'privacy.html" target="_blank">자세히</a></span></label>'+
+      '<button type="submit" class="fx-btn fx-hide">쿠폰 받기</button><p class="form-msg"></p></form>'+
+      '<p class="fx-alt"><a href="'+BASE+'contact.html#form">사진으로 상담</a> · <a href="tel:055-256-7396">055-256-7396</a></p>'+
+      '<div class="fx-foot"><label><input type="checkbox" class="af-pop-today"> 오늘 하루 보지 않기</label><button type="button" data-close>닫기</button></div></div></div></div>');
     document.body.appendChild(m);
     function seen(){sessionStorage.setItem('af_exit_seen','1');}
     m.addEventListener('click',function(e){if(e.target.hasAttribute('data-close')){if(m.querySelector('.af-pop-today').checked)lsSet('af_exit_hide',today());seen();closeAny();}});
-    m.querySelector('.af-exit-lead').onclick=function(e){e.preventDefault();seen();openLead({tag:'[나가기 팝업]'});};
+    m.querySelector('form').addEventListener('submit',seen);
     m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',seen)});
     var armed=false,fired=false;setTimeout(function(){armed=true},4000);
     function fire(){if(!armed||fired||openModal||sessionStorage.getItem('af_exit_seen'))return;fired=true;seen();show(m);}
@@ -144,7 +148,7 @@
       if(name.length<1){msg.textContent='성함을 적어주세요.';msg.style.color='#c0392b';return;}
       if(phone.length<9){msg.textContent='연락 받으실 번호를 정확히 적어주세요.';msg.style.color='#c0392b';return;}
       if(!f.agree.checked){msg.textContent='개인정보 수집·이용에 동의해 주셔야 상담이 가능합니다.';msg.style.color='#c0392b';return;}
-      btn.disabled=true;btn.textContent='보내는 중...';
+      var bt0=btn.textContent;btn.disabled=true;btn.textContent='보내는 중...';
       var concerns=[].map.call(f.querySelectorAll('input[name=concern]:checked'),function(i){return i.value}).join(', ');
       var photos=[];
       var fi=f.querySelector('input[type=file]');
@@ -172,7 +176,7 @@
         msg.style.color='#c0392b';
         msg.innerHTML='전송이 원활하지 않습니다. 번거로우시겠지만 055-256-7396 으로 전화 주세요.';
       }
-      btn.disabled=false;btn.textContent='상담 신청하기';
+      btn.disabled=false;btn.textContent=bt0;
     });
   });
 
