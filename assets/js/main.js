@@ -229,7 +229,7 @@
         '<p class="st-time"><b>얼마나 걸릴까요?</b> '+e2(p.time)+'</p>'+
         (p.q?'<blockquote class="st-quote">'+e2(p.q.t)+'<cite>'+e2(p.q.src)+'</cite></blockquote>':'')+
         '<p class="fp-warn">'+e2(p.warn)+'</p>'+
-        '<div class="st-cta"><button type="button" class="btn btn-green" data-story-lead>이 이야기로 상담 신청</button><a class="btn btn-soft" href="'+BASE+'contact.html?c='+encodeURIComponent(p.c)+'#form">사진으로 상담하기</a></div>'+
+        '<div class="st-cta"><button type="button" class="btn btn-red" data-story-lead>이 이야기로 상담 신청</button><a class="btn btn-soft" href="'+BASE+'contact.html?c='+encodeURIComponent(p.c)+'#form">사진으로 상담하기</a></div>'+
         '<p class="st-note">발 상태에 따라 과정과 기간은 다릅니다. 사진을 보내주시면 가능한 것과 어려운 것을 정직하게 말씀드립니다.</p>'+
         '<button type="button" class="st-back" data-back="1">← 처음부터 다시</button></div></div>';
       sw.querySelector('[data-pane="3"]').innerHTML=h;go(3);}

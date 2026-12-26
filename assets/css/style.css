@@ -771,3 +771,25 @@ nav.gnb a.nav-test::after{background:var(--lime)!important;color:var(--deep)!imp
   .st-cta .btn{flex:1 1 100%}
 }
 .st-steps .sm{display:none}@media (max-width:760px){.st-steps .lg{display:none}.st-steps .sm{display:inline}}
+
+/* 레드 포인트 (2026-12-26) */
+:root{--red:#d8432c;--red-d:#b8361f;--red-l:#fdeeea}
+.eyebrow::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:2px}
+.v3-hero h1 .r{color:var(--red)}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 8px 20px rgba(216,67,44,.25)}
+.btn-red:hover{background:var(--red-d);color:#fff}
+.tel-btn{background:var(--red);box-shadow:0 6px 16px rgba(216,67,44,.25)}
+.tel-btn:hover{background:var(--red-d)}
+.af-quick .q-lead{background:var(--red)!important;color:#fff!important}
+.af-quick .q-lead:hover{background:var(--red-d)!important}
+.af-bar button{background:var(--red)!important;color:#fff!important}
+nav.gnb a.nav-test::after{background:var(--red)!important;color:#fff!important}
+.open-st::before{background:var(--red)}
+.open-st.on::before{background:#7cc242}
+.fp-warn{background:var(--red-l)!important;color:#a8331f!important;border-left:3px solid var(--red)}
+.price li b{color:var(--red)}
+.st-quote::before{color:var(--red)}
+.rv .st{color:var(--red)}
+.st-steps li.cur i{background:var(--red)}
+.st-steps li.cur::after{background:var(--red)}
+.st-rb .fp-warn{margin:4px 0 0;border-radius:12px;padding:11px 14px;font-size:14px}
