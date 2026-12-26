@@ -802,3 +802,20 @@ nav.gnb a.nav-test::after{background:var(--red)!important;color:#fff!important}
 .af-exit .af-pop-list a{display:block}
 .af-exit .af-pop-list small{font-size:12px}
 .af-exit-info{text-align:center;color:#6b6f5c;font-size:13px;line-height:1.6;margin:12px 18px 0}
+
+/* 마산야구장 페이지 (2026-12-26) */
+.bb-hero{background:linear-gradient(160deg,#f4f8de 0%,#fff 70%)}
+.bb-two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.bb-card{display:block;border-radius:22px;padding:26px;background:#34400f;color:#fff;text-decoration:none;transition:transform .15s}
+.bb-card:hover{transform:translateY(-3px)}
+.bb-card .eyebrow{color:#e3ef8a}
+.bb-card h2{color:#fff;font-size:22px;margin:6px 0 8px}
+.bb-card p{color:#e2e9c6;margin-bottom:14px}
+.bb-card b{color:#fff}
+.bb-card.fan{background:#fff;color:var(--ink,#222);border:2px solid var(--red,#d8432c)}
+.bb-card.fan h2{color:var(--ink,#222)}.bb-card.fan p{color:var(--muted)}.bb-card.fan .eyebrow{color:var(--red,#d8432c)}.bb-card.fan b{color:var(--red,#d8432c)}
+.bb-store{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:#f6f8e6;border:1px solid #e3e8c4;border-radius:16px;padding:16px 18px;margin:18px 0}
+.bb-store p{margin:4px 0 0;color:var(--muted);font-size:14.5px}
+.home-bb{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:#34400f;color:#fff;border-radius:22px;padding:24px 26px}
+.home-bb h3{color:#fff;font-size:22px;margin:4px 0 6px}.home-bb p{color:#e2e9c6;margin:0}.home-bb .eyebrow{color:#e3ef8a}
+@media(max-width:760px){.bb-two{grid-template-columns:1fr}}
