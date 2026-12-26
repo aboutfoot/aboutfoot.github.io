@@ -251,3 +251,8 @@
     });
   }
 })();
+
+/* FACEGYM 무드: 큰 후기 문장 순환 */
+(function(){var q=document.querySelector('[data-fg-quote]');if(!q)return;var b=q.querySelectorAll('blockquote');if(b.length<2)return;
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;var i=0;
+setInterval(function(){b[i].classList.remove('on');i=(i+1)%b.length;b[i].classList.add('on');},5500);})();
