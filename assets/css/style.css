@@ -793,3 +793,12 @@ nav.gnb a.nav-test::after{background:var(--red)!important;color:#fff!important}
 .st-steps li.cur i{background:var(--red)}
 .st-steps li.cur::after{background:var(--red)}
 .st-rb .fp-warn{margin:4px 0 0;border-radius:12px;padding:11px 14px;font-size:14px}
+
+/* 나가기 팝업 (2026-12-26) */
+.af-exit .af-pop-box{position:relative}
+.af-exit .af-x{position:absolute;right:12px;top:10px;z-index:3;color:#fff;background:rgba(0,0,0,.18);border:0;border-radius:50%;width:34px;height:34px;font-size:22px;line-height:1;cursor:pointer}
+.af-exit .af-pop-top h3{font-size:24px;line-height:1.4}
+.af-exit .af-pop-top h3 em{display:inline-block;margin-top:4px}
+.af-exit .af-pop-list a{display:block}
+.af-exit .af-pop-list small{font-size:12px}
+.af-exit-info{text-align:center;color:#6b6f5c;font-size:13px;line-height:1.6;margin:12px 18px 0}

@@ -36,20 +36,30 @@
     show(lead);
   }
 
-  // 메인 진입 팝업 (오늘 하루 보지 않기)
-  function entryPopup(){
-    if(lsGet('af_pop_hide')===today()||sessionStorage.getItem('af_pop_seen'))return;
-    var m=el('<div class="af-modal af-entry" role="dialog" aria-modal="true" aria-labelledby="af-pop-t" style="display:none"><div class="af-dim" data-close></div><div class="af-box af-pop-box">'+
-      '<div class="af-pop-top"><span class="eyebrow" style="color:#e8cf9f">AboutFoot Foot Test</span><h3 id="af-pop-t">내 발, 100점 만점에<br><em>몇 점일까요?</em></h3><p>5가지 질문, 30초면 충분합니다.<br>가장 먼저 신경 쓸 부분까지 알려드려요.</p>'+
-      '<a class="btn btn-gold" href="'+BASE+'foot-test/foot-score.html">1분 발 건강 테스트 시작</a></div>'+
-      '<div class="af-pop-list"><a href="'+BASE+'foot-test/ingrown-risk.html"><b>내성발톱 위험도</b><small>5문항</small></a><a href="'+BASE+'foot-test/ox-quiz.html"><b>발 상식 OX 퀴즈</b><small>5문제</small></a><a href="'+BASE+'foot-test/parents-feet.html"><b>부모님 발 체크</b><small>5문항</small></a></div>'+
-      '<div class="af-pop-ev"><b>첫 방문 이벤트</b> 사진 상담 후 방문하시는 분께 작은 감사 이벤트를 준비해 두었어요. <button type="button" class="af-pop-lead">간편 상담 신청 →</button></div>'+
+  // 나가려고 할 때 한 번 띄우는 팝업 (세션당 1회, 오늘 하루 보지 않기)
+  function exitPopup(){
+    if(isContact||lsGet('af_exit_hide')===today()||sessionStorage.getItem('af_exit_seen'))return;
+    var m=el('<div class="af-modal af-entry af-exit" role="dialog" aria-modal="true" aria-labelledby="af-exit-t" style="display:none"><div class="af-dim" data-close></div><div class="af-box af-pop-box">'+
+      '<button type="button" class="af-x" data-close aria-label="닫기">×</button>'+
+      '<div class="af-pop-top"><span class="eyebrow" style="color:#f3f7d2">발에 진심, 어바웃풋</span><h3 id="af-exit-t">당신을 사랑합니다.<br><em>저희가 무엇을 기여할 수 있을까요?</em></h3><p>발 사진 한 장이면 충분합니다.<br>로라원장이 직접 보고 답해드립니다.</p>'+
+      '<a class="btn btn-red" href="'+BASE+'contact.html#form">사진으로 상담하기</a></div>'+
+      '<div class="af-pop-list"><a href="'+BASE+'foot-test/index.html"><b>1분 발 테스트</b><small>5문항</small></a><a href="#" class="af-exit-lead"><b>간편 상담</b><small>연락처만</small></a><a href="tel:055-256-7396"><b>전화 상담</b><small>055-256-7396</small></a></div>'+
+      '<p class="af-exit-info">화–금 10:00–19:00 · 토 09:00–15:00 · 일·월 휴무<br>마산야구장 옆 다이노스빌딩 2층</p>'+
       '<div class="af-pop-foot"><label><input type="checkbox" class="af-pop-today"> 오늘 하루 보지 않기</label><button type="button" data-close>닫기</button></div></div></div>');
     document.body.appendChild(m);
-    m.addEventListener('click',function(e){if(e.target.hasAttribute('data-close')){if(m.querySelector('.af-pop-today').checked)lsSet('af_pop_hide',today());sessionStorage.setItem('af_pop_seen','1');closeAny();}});
-    m.querySelector('.af-pop-lead').onclick=function(){sessionStorage.setItem('af_pop_seen','1');openLead();};
-    m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){sessionStorage.setItem('af_pop_seen','1')})});
-    setTimeout(function(){if(!openModal)show(m)},900);
+    function seen(){sessionStorage.setItem('af_exit_seen','1');}
+    m.addEventListener('click',function(e){if(e.target.hasAttribute('data-close')){if(m.querySelector('.af-pop-today').checked)lsSet('af_exit_hide',today());seen();closeAny();}});
+    m.querySelector('.af-exit-lead').onclick=function(e){e.preventDefault();seen();openLead({tag:'[나가기 팝업]'});};
+    m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',seen)});
+    var armed=false,fired=false;setTimeout(function(){armed=true},4000);
+    function fire(){if(!armed||fired||openModal||sessionStorage.getItem('af_exit_seen'))return;fired=true;seen();show(m);}
+    // PC: 마우스가 브라우저 위쪽(탭·주소창)으로 나갈 때
+    document.addEventListener('mouseout',function(e){if(!e.relatedTarget&&e.clientY<=8)fire();});
+    // 모바일: 충분히 읽은 뒤 빠르게 위로 올릴 때(주소창·뒤로가기 쪽으로)
+    var maxY=0,lastY=window.scrollY,lastT=Date.now();
+    window.addEventListener('scroll',function(){var y=window.scrollY,t=Date.now(),h=document.documentElement.scrollHeight-window.innerHeight;if(y>maxY)maxY=y;
+      if(h>0&&maxY>h*0.35&&lastY-y>90&&t-lastT<260&&('ontouchstart' in window))fire();lastY=y;lastT=t;},{passive:true});
+    window.AFUI_exit=function(){armed=true;fire();};
   }
 
   // 퀵메뉴(PC 오른쪽) + 하단 바(모바일)
@@ -74,7 +84,7 @@
     window.addEventListener('scroll',function(){if(window.scrollY>(document.body.scrollHeight-window.innerHeight)*0.55)go();},{passive:true});
   }
 
-  if(!isShop){quick();toast();if(isHome)entryPopup();}
+  if(!isShop){quick();toast();exitPopup();}
   window.AFUI={openLead:openLead,close:closeAny};
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-open-lead]');if(!b)return;e.preventDefault();openLead({c:b.getAttribute('data-c')||''});});
   // 테스트 결과를 상담 폼에 자동으로 붙이기
