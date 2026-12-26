@@ -711,3 +711,4 @@ nav.gnb a.nav-test::after{background:var(--lime)!important;color:var(--deep)!imp
 .shop-hero b,.test-hero b,.page-hero b{color:var(--deep)!important}
 .v3-cta .btn{white-space:nowrap}
 @media (max-width:640px){.v3-cta .btn{padding:14px 12px;font-size:15px}}
+.hero-love{font-size:clamp(18px,1.7vw,21px);font-weight:600;color:var(--green);line-height:1.6;margin:0 0 16px;padding-left:16px;border-left:3px solid var(--lime)}
