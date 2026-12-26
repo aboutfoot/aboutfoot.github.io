@@ -709,3 +709,5 @@ nav.gnb a.nav-test::after{background:var(--lime)!important;color:var(--deep)!imp
 .shop-hero .chips span{background:#fff!important;border-color:var(--line)!important;color:var(--green)}
 .shop-hero .eyebrow,.test-hero .eyebrow{color:var(--gold)!important}
 .shop-hero b,.test-hero b,.page-hero b{color:var(--deep)!important}
+.v3-cta .btn{white-space:nowrap}
+@media (max-width:640px){.v3-cta .btn{padding:14px 12px;font-size:15px}}
