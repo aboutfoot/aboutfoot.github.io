@@ -76,7 +76,7 @@
 
   if(!isShop){quick();toast();if(isHome)entryPopup();}
   window.AFUI={openLead:openLead,close:closeAny};
-  document.querySelectorAll('[data-open-lead]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();openLead({c:b.getAttribute('data-c')||''})})});
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-open-lead]');if(!b)return;e.preventDefault();openLead({c:b.getAttribute('data-c')||''});});
   // 테스트 결과를 상담 폼에 자동으로 붙이기
   try{if(/from=quiz/.test(location.search)){var lq0=lastQuiz();if(lq0){document.querySelectorAll('form.lead-form:not(.af-lead-form) textarea[name=message]').forEach(function(ta){if(!ta.value)ta.value='[발 테스트] '+lq0.summary+'\n'})}}}catch(e){}
   // 모바일 메뉴
@@ -173,5 +173,45 @@
       else if(!red&&!dm){h+='<p>큰 문제는 없어 보여요. 하루 15초 보습 습관부터 시작해 보세요.</p><a class="btn btn-green" href="'+(window.AF_BASE||'')+'foot-cosmetics.html">발화장품 가이드 보기</a>';}
       out.innerHTML=h;out.style.display='block';
     });
+  }
+
+  /* ===== v3 인터랙션 (2026-12-26) ===== */
+  var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 영업 상태 (한국 시간)
+  function kst(){var p={};new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});return {d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),m:(+p.hour%24)*60+(+p.minute)};}
+  var HRS={2:[600,1140],3:[600,1140],4:[600,1140],5:[600,1140],6:[540,900]}, DN=['일','월','화','수','목','금','토'];
+  function hhmm(m){return ('0'+Math.floor(m/60)).slice(-2)+':'+('0'+m%60).slice(-2);}
+  function status(){var n=kst(),h=HRS[n.d];
+    if(h&&n.m>=h[0]&&n.m<h[1])return {on:true,t:'지금 영업중',s:'오늘 '+hhmm(h[1])+'까지'};
+    if(h&&n.m<h[0])return {on:false,t:'오늘 '+hhmm(h[0])+' 오픈',s:'상담 신청은 언제든 가능해요'};
+    for(var i=1;i<=7;i++){var d=(n.d+i)%7;if(HRS[d])return {on:false,t:'영업 종료',s:'다음 영업 '+(i===1?'내일':DN[d]+'요일')+' '+hhmm(HRS[d][0])};}
+  }
+  try{var st=status(),today=kst().d;
+    document.querySelectorAll('[data-open-status]').forEach(function(e){e.textContent=st.t;e.classList.toggle('on',st.on);});
+    document.querySelectorAll('[data-open-sub]').forEach(function(e){e.textContent=st.s;});
+    document.querySelectorAll('.topbar .tb-txt').forEach(function(e){e.textContent=st.s;});
+    document.querySelectorAll('[data-hours] li').forEach(function(li){if(+li.getAttribute('data-d')===today)li.classList.add('today');});
+  }catch(e){}
+  // 헤더 그림자 + 읽기 진행 바
+  var hd=document.querySelector('header.site'),pb=document.createElement('div');pb.className='af-progress';document.body.appendChild(pb);
+  function onScroll(){var y=window.scrollY;if(hd)hd.classList.toggle('scrolled',y>10);var H=document.documentElement.scrollHeight-innerHeight;pb.style.width=(H>0?Math.min(100,y/H*100):0)+'%';}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  // 숫자 올라가기
+  function countUp(e){var to=+e.getAttribute('data-count'),from=e.hasAttribute('data-plain')?to-12:0,t0=null,d=1400;if(RM){e.textContent=to;return;}
+    function f(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/d),v=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));e.textContent=v;if(k<1)requestAnimationFrame(f);}requestAnimationFrame(f);}
+  // 칼럼 수 최신화
+  var pc=document.querySelector('[data-posts]');
+  if(pc){fetch(BASE+'posts.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(a){var n=a.filter(function(p){return /\/column\//.test(p.url)}).length;if(n)pc.setAttribute('data-count',n);if(pc.classList.contains('done'))pc.textContent=n;}).catch(function(){});}
+  // 스크롤 등장
+  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;var t=en.target;t.classList.add('in');t.querySelectorAll('[data-count]').forEach(function(c){if(!c.classList.contains('done')){c.classList.add('done');countUp(c);}});io.unobserve(t);});},{threshold:.15,rootMargin:'0px 0px -40px 0px'}):null;
+  document.querySelectorAll('.rv-up,[data-flow]').forEach(function(e,i){if(io)io.observe(e);else e.classList.add('in');});
+  // 고민 찾기 탭
+  var fd=document.querySelector('[data-finder]');
+  if(fd&&window.AF_FINDER){var tabs=fd.querySelectorAll('.finder-tabs button'),panel=fd.querySelector('.finder-panel'),F=window.AF_FINDER,auto=null;
+    function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+    function render(i){var x=F[i];tabs.forEach(function(b,j){b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i)});
+      var cta=x.k==='발화장품'?'<a class="btn btn-green" href="'+BASE+'foot-cosmetics.html">발화장품 가이드</a><a class="btn btn-soft" href="'+BASE+'shop/index.html">스토어 가기</a>':'<button type="button" class="btn btn-green" data-open-lead data-c="'+esc(x.k)+'">이 고민으로 상담 신청</button><a class="btn btn-soft" href="'+BASE+x.link+'">자세히 읽기</a>';
+      panel.innerHTML='<div class="fp-img fp-anim"><img src="'+BASE+x.img+'" alt="'+esc(x.k)+' 관리 사진"></div><div class="fp-bd fp-anim"><h3>'+esc(x.k)+'</h3><p class="fp-who">'+esc(x.who)+'</p><dl><dt>관리 방법</dt><dd>'+esc(x.how)+'</dd><dt>기간</dt><dd>'+esc(x.time)+'</dd><dt>집에서는</dt><dd>'+esc(x.home)+'</dd></dl><p class="fp-warn">'+esc(x.warn)+'</p><div class="fp-cta">'+cta+'</div></div>';}
+    tabs.forEach(function(b,i){b.addEventListener('click',function(){clearInterval(auto);auto=null;render(i);});});
   }
 })();

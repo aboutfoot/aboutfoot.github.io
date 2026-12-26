@@ -8,7 +8,7 @@
 
   function testCard(id, cls) {
     var d = Q[id]; if (!d) return '';
-    return '<a class="qt-card ' + (cls || '') + '" href="' + B() + 'foot-test/' + id + '.html"><div class="ph ic" style="--ic:' + ((window.AF_ICONS || {})[id] || ['#1f3d33'])[0] + '"><svg viewBox="0 0 64 64" aria-hidden="true">' + (((window.AF_ICONS || {})[id] || [])[1] || '') + '</svg><span class="no">TEST ' + d.no + '</span><span class="qn">' + d.questions.length + 'Q</span></div><div class="bd"><b>' + esc(d.title) + '</b><small>' + esc(d.short) + '</small><span class="go">' + d.questions.length + '문항 · ' + d.time + ' <i>시작하기 →</i></span></div></a>';
+    return '<a class="qt-card ' + (cls || '') + '" href="' + B() + 'foot-test/' + id + '.html"><div class="ph ic" style="--ic:' + ((window.AF_ICONS || {})[id] || ['#56691a'])[0] + '"><svg viewBox="0 0 64 64" aria-hidden="true">' + (((window.AF_ICONS || {})[id] || [])[1] || '') + '</svg><span class="no">TEST ' + d.no + '</span><span class="qn">' + d.questions.length + 'Q</span></div><div class="bd"><b>' + esc(d.title) + '</b><small>' + esc(d.short) + '</small><span class="go">' + d.questions.length + '문항 · ' + d.time + ' <i>시작하기 →</i></span></div></a>';
   }
   window.AFQuizCard = testCard;
 
@@ -101,7 +101,7 @@
 
     var h = '<div class="qz qz-res"><span class="qz-no">RESULT · ' + esc(d.title) + '</span>';
     if (r.big) {
-      var deg = Math.round(r.gauge * 360), col = d.display === 'risk' ? (r.pct > 0.45 ? '#b5523b' : r.pct > 0.2 ? '#b8955a' : '#2f5a4a') : (d.mode === 'ox' || r.gauge >= 0.6 ? '#2f5a4a' : r.gauge >= 0.4 ? '#b8955a' : '#b5523b');
+      var deg = Math.round(r.gauge * 360), col = d.display === 'risk' ? (r.pct > 0.45 ? '#b5523b' : r.pct > 0.2 ? '#7d8d12' : '#738a24') : (d.mode === 'ox' || r.gauge >= 0.6 ? '#738a24' : r.gauge >= 0.4 ? '#7d8d12' : '#b5523b');
       h += '<div class="qz-gauge" style="--deg:' + deg + 'deg;--gc:' + col + '"><div><span>' + r.label + '</span><strong>' + r.big + '</strong></div></div>';
     } else { h += '<div class="qz-type">나의 유형</div>'; }
     h += '<h2 class="qz-rt">' + esc(b.title) + '</h2><p class="qz-rd">' + esc(b.desc) + '</p>';

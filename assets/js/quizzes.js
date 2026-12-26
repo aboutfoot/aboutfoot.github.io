@@ -205,10 +205,10 @@ window.AF_QUIZZES = {
 window.AF_QUIZ_ORDER = ['foot-score', 'ingrown-risk', 'ox-quiz', 'shoe-fit', 'parents-feet', 'care-match'];
 
 window.AF_ICONS = {
-  'foot-score': ['#1f3d33', '<path d="M10 44a22 22 0 0 1 44 0"/><path d="M32 44l12-14"/><circle cx="32" cy="44" r="3"/><path d="M14 30l3 2M32 20v4M50 30l-3 2"/>'],
-  'ingrown-risk': ['#8a6a33', '<path d="M18 58V30c0-11 6-19 14-19s14 8 14 19v28"/><path d="M23 31c0-6 4-10 9-10s9 4 9 10v6H23z"/><path d="M20 36l5 3M44 36l-5 3"/>'],
-  'ox-quiz': ['#2f5a4a', '<circle cx="19" cy="32" r="11"/><path d="M38 21l18 22M56 21L38 43"/>'],
+  'foot-score': ['#56691a', '<path d="M10 44a22 22 0 0 1 44 0"/><path d="M32 44l12-14"/><circle cx="32" cy="44" r="3"/><path d="M14 30l3 2M32 20v4M50 30l-3 2"/>'],
+  'ingrown-risk': ['#8a9a16', '<path d="M18 58V30c0-11 6-19 14-19s14 8 14 19v28"/><path d="M23 31c0-6 4-10 9-10s9 4 9 10v6H23z"/><path d="M20 36l5 3M44 36l-5 3"/>'],
+  'ox-quiz': ['#738a24', '<circle cx="19" cy="32" r="11"/><path d="M38 21l18 22M56 21L38 43"/>'],
   'shoe-fit': ['#5b6b4e', '<path d="M6 46c0-7 2-15 4-22h10c2 6 8 11 16 13l14 4c5 1 8 4 8 8v1H6z"/><path d="M6 52h52"/><path d="M25 30l4-3M29 35l4-3"/>'],
-  'parents-feet': ['#9a5a45', '<path d="M32 52S10 39 10 24a10 10 0 0 1 22-4 10 10 0 0 1 22 4c0 15-22 28-22 28z"/><path d="M24 30h16M32 22v16"/>'],
-  'care-match': ['#3d5a6b', '<rect x="14" y="10" width="36" height="46" rx="5"/><path d="M22 24l4 4 8-8M22 40l4 4 8-8M38 26h6M38 42h6"/>']
+  'parents-feet': ['#a08a3a', '<path d="M32 52S10 39 10 24a10 10 0 0 1 22-4 10 10 0 0 1 22 4c0 15-22 28-22 28z"/><path d="M24 30h16M32 22v16"/>'],
+  'care-match': ['#6f8a4a', '<rect x="14" y="10" width="36" height="46" rx="5"/><path d="M22 24l4 4 8-8M22 40l4 4 8-8M38 26h6M38 42h6"/>']
 };

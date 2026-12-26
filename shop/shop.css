@@ -1,7 +1,7 @@
 /* 어바웃풋 스토어 */
-.shop-hero{background:linear-gradient(120deg,#1f3d33 0%,#2f5a4a 100%);color:#fff;padding:64px 0 54px}
-.shop-hero h1{font-family:'Noto Serif KR',serif;font-weight:600;font-size:clamp(28px,3.8vw,44px);margin:6px 0 12px}
-.shop-hero p{color:#d7e2dc;max-width:760px}
+.shop-hero{background:linear-gradient(120deg,#56691a 0%,#738a24 100%);color:#fff;padding:64px 0 54px}
+.shop-hero h1{font-family:Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-weight:600;font-size:clamp(28px,3.8vw,44px);margin:6px 0 12px}
+.shop-hero p{color:#e2e9c6;max-width:760px}
 .shop-hero .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 .shop-hero .chips span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 14px;font-size:14px}
 .shop-sec{padding:44px 0 90px}
@@ -14,7 +14,7 @@
 .tool-r input{width:220px}
 .pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
 .pcard{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;transition:.2s}
-.pcard:hover{box-shadow:0 14px 34px rgba(31,61,51,.10);transform:translateY(-3px)}
+.pcard:hover{box-shadow:0 14px 34px rgba(86,105,26,.10);transform:translateY(-3px)}
 .pcard .ph{aspect-ratio:1/1;background:#f4f3ef;overflow:hidden;position:relative}
 .pcard .ph img{width:100%;height:100%;object-fit:cover}
 .pcard .bd{padding:14px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
@@ -25,7 +25,7 @@
 .pcard .pr s{color:#9a9a96;font-size:13.5px}
 .pcard .pr em{font-style:normal;color:#c0392b;font-weight:700;font-size:15px}
 .badge{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:2px 7px;background:var(--sage);color:var(--green)}
-.badge.gold{background:#f3ead9;color:#8a6a33}
+.badge.gold{background:#f3ead9;color:#8a9a16}
 .badge.red{background:#fbe5e1;color:#b03a2e}
 .ph .badge{position:absolute;left:10px;top:10px}
 .empty{padding:60px 0;text-align:center;color:var(--muted)}
