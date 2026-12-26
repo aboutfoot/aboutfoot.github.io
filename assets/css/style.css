@@ -896,3 +896,22 @@ nav.gnb a.nav-test::after{background:var(--red)!important;color:#fff!important}
 .hero-cp{margin-top:12px;font-size:14px;color:var(--red-d)}
 .hero-cp b{font-weight:800}
 @media (max-width:480px){.af-cp-l{width:96px}.af-cp-l b{font-size:22px}}
+
+/* ===== 야구 관람 티켓 혜택 ===== */
+.bb-tk-sec{padding:20px 0 40px}
+.bb-tk{position:relative;display:grid;grid-template-columns:1.25fr 1fr;border-radius:22px;overflow:hidden;background:#fff;border:1.5px dashed var(--red);box-shadow:0 14px 40px rgba(52,64,15,.08)}
+.bb-tk-l{padding:40px 40px 36px;background:var(--red-l)}
+.bb-tk-l h2{font-size:clamp(24px,3vw,34px);line-height:1.3;font-weight:700;letter-spacing:-.02em;margin:0 0 14px}
+.bb-tk-l h2 b{color:var(--red)}
+.bb-tk-l p{color:var(--ink);opacity:.85;line-height:1.75;margin:0 0 22px}
+.bb-tk-btns{display:flex;gap:10px;flex-wrap:wrap}
+.bb-tk-r{padding:36px 36px;border-left:1.5px dashed var(--red)}
+.bb-tk-h{display:block;font-size:15px;margin-bottom:12px;color:var(--red-d)}
+.bb-tk-r ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.bb-tk-r li{position:relative;padding-left:20px;font-size:15px;line-height:1.55;color:var(--ink)}
+.bb-tk-r li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.bb-tk::before,.bb-tk::after{content:"";position:absolute;left:calc(55.5% - 14px);width:28px;height:28px;border-radius:50%;background:var(--ivory,#fcfbf3);border:1.5px dashed var(--red)}
+.bb-tk::before{top:-15px}.bb-tk::after{bottom:-15px}
+.bb-tk-note{margin-top:8px!important;font-size:14.5px;color:var(--red-d)!important}
+.bb-tk-note b{font-weight:800}
+@media (max-width:860px){.bb-tk{grid-template-columns:1fr}.bb-tk-r{border-left:0;border-top:1.5px dashed var(--red);padding:26px 24px}.bb-tk-l{padding:30px 24px}.bb-tk::before,.bb-tk::after{display:none}}
