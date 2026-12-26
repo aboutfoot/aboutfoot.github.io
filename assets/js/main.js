@@ -268,3 +268,24 @@
 (function(){var q=document.querySelector('[data-fg-quote]');if(!q)return;var b=q.querySelectorAll('blockquote');if(b.length<2)return;
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;var i=0;
 setInterval(function(){b[i].classList.remove('on');i=(i+1)%b.length;b[i].classList.add('on');},5500);})();
+
+/* 상단 슬라이드 배너: 자동 넘김 + 클릭하면 상세 */
+(function(){var hs=document.querySelector('.hs');if(!hs)return;
+var tr=hs.querySelector('.hs-track'),ss=[].slice.call(hs.querySelectorAll('.hs-s')),ds=[].slice.call(hs.querySelectorAll('.hs-dots button')),i=0,tm=null,RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function go(n){i=(n+ss.length)%ss.length;tr.style.transform='translateX('+(-100*i)+'%)';ss.forEach(function(s,k){s.classList.toggle('on',k===i);s.setAttribute('aria-hidden',k===i?'false':'true');s.tabIndex=k===i?0:-1;});ds.forEach(function(d,k){d.classList.remove('on');if(k===i){void d.offsetWidth;d.classList.add('on');}});}
+function play(){stop();if(!RM)tm=setInterval(function(){go(i+1)},5500);hs.classList.remove('paused');}
+function stop(){if(tm)clearInterval(tm);tm=null;hs.classList.add('paused');}
+hs.querySelector('.prev').onclick=function(e){e.stopPropagation();go(i-1);play();};
+hs.querySelector('.next').onclick=function(e){e.stopPropagation();go(i+1);play();};
+ds.forEach(function(d,k){d.onclick=function(e){e.stopPropagation();go(k);play();};});
+hs.addEventListener('mouseenter',stop);hs.addEventListener('mouseleave',function(){if(md.hidden)play();});
+var sx=null,sy=0,moved=false;hs.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY;moved=false;stop();},{passive:true});
+hs.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){moved=true;go(i+(dx<0?1:-1));}sx=null;play();},{passive:true});
+var md=document.createElement('div');md.className='hs-modal';md.hidden=true;md.setAttribute('role','dialog');md.setAttribute('aria-modal','true');
+md.innerHTML='<div class="hs-mdim" data-hs-x></div><div class="hs-mbox"><button type="button" class="hs-mx" data-hs-x aria-label="닫기">×</button><div class="hs-mbody"></div></div>';document.body.appendChild(md);
+function openD(id){var src=document.getElementById(id);if(!src)return;md.querySelector('.hs-mbody').innerHTML=src.innerHTML;md.hidden=false;stop();document.documentElement.style.overflow='hidden';var b=md.querySelector('.hs-mx');b&&b.focus();if(window.gtag)gtag('event','banner_detail',{id:id});}
+function closeD(){md.hidden=true;document.documentElement.style.overflow='';play();}
+ss.forEach(function(s){s.addEventListener('click',function(){if(moved){moved=false;return;}openD(s.getAttribute('data-d'));});s.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openD(s.getAttribute('data-d'));}});});
+md.addEventListener('click',function(e){if(e.target.hasAttribute('data-hs-x')){closeD();return;}var b=e.target.closest('[data-hs-lead]');if(!b)return;var w=b.getAttribute('data-hs-lead');closeD();if(window.AFUI)AFUI.openLead(w==='ticket'?{tag:'[마산야구장]',note:'[야구티켓] 관람 티켓 혜택(발화장품 미니 증정)으로 방문 희망'}:{tag:'[배너 쿠폰]'});});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!md.hidden)closeD();});
+go(0);play();})();
