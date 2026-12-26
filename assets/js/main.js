@@ -31,7 +31,7 @@
   function openLead(o){
     o=o||{};var lq=lastQuiz(),f=lead.querySelector('form'),note=lead.querySelector('.af-quiz-note');
     var txt=o.note||(lq&&Date.now()-lq.at<864e5?lq.summary:'');var c=o.c||(lq&&!o.note?lq.c:'');
-    if(txt){note.style.display='block';note.innerHTML='<b>함께 전달돼요</b> '+txt.replace(/</g,'&lt;');f.message.value='[발 테스트] '+txt;}else{note.style.display='none';f.message.value='';}
+    if(txt){note.style.display='block';note.innerHTML='<b>함께 전달돼요</b> '+txt.replace(/</g,'&lt;');f.message.value=(o.tag||'[발 테스트]')+' '+txt;}else{note.style.display='none';f.message.value='';}
     if(c){f.querySelectorAll('input[name=concern]').forEach(function(i){if(i.value===c)i.checked=true});}
     show(lead);
   }
@@ -213,5 +213,31 @@
       var cta=x.k==='발화장품'?'<a class="btn btn-green" href="'+BASE+'foot-cosmetics.html">발화장품 가이드</a><a class="btn btn-soft" href="'+BASE+'shop/index.html">스토어 가기</a>':'<button type="button" class="btn btn-green" data-open-lead data-c="'+esc(x.k)+'">이 고민으로 상담 신청</button><a class="btn btn-soft" href="'+BASE+x.link+'">자세히 읽기</a>';
       panel.innerHTML='<div class="fp-img fp-anim"><img src="'+BASE+x.img+'" alt="'+esc(x.k)+' 관리 사진"></div><div class="fp-bd fp-anim"><h3>'+esc(x.k)+'</h3><p class="fp-who">'+esc(x.who)+'</p><dl><dt>관리 방법</dt><dd>'+esc(x.how)+'</dd><dt>기간</dt><dd>'+esc(x.time)+'</dd><dt>집에서는</dt><dd>'+esc(x.home)+'</dd></dl><p class="fp-warn">'+esc(x.warn)+'</p><div class="fp-cta">'+cta+'</div></div>';}
     tabs.forEach(function(b,i){b.addEventListener('click',function(){clearInterval(auto);auto=null;render(i);});});
+  }
+
+  // 내 이야기: 힘들었던 것 → 다시 하고 싶은 것 → 어바웃풋과 함께
+  var sw=document.querySelector('[data-story]');
+  if(sw&&window.AF_STORY){var S=window.AF_STORY,pi=-1,wi=-1,steps=sw.querySelectorAll('.st-steps li'),panes=sw.querySelectorAll('.st-pane');
+    function e2(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+    function go(n){panes.forEach(function(p){p.classList.toggle('on',+p.getAttribute('data-pane')===n)});steps.forEach(function(s,i){s.classList.toggle('on',i<n);s.classList.toggle('cur',i===n-1)});
+      var top=sw.getBoundingClientRect().top;if(top<70||top>innerHeight*.6)window.scrollTo({top:scrollY+top-90,behavior:RM?'auto':'smooth'});}
+    function result(){var p=S.pains[pi],w=S.wishes[wi];
+      var h='<div class="st-result"><div class="st-img"><img src="'+BASE+p.img+'" alt="'+e2(p.k)+' 관리 사례"><small>어바웃풋에서 직접 관리한 고객님의 발</small></div><div class="st-rb">'+
+        '<span class="eyebrow">AboutFoot with you</span><h3>'+e2(p.from)+'에서<br><em>'+e2(w.to)+'</em>로</h3>'+
+        '<p class="st-lead">'+e2(w.label)+'. 그 하루를 다시 그려 보셔도 괜찮습니다.<br>거기까지 가는 길, 어바웃풋이 함께 걷겠습니다.</p>'+
+        '<ol class="st-how">'+p.how.map(function(x){return '<li>'+e2(x)+'</li>'}).join('')+'</ol>'+
+        '<p class="st-time"><b>얼마나 걸릴까요?</b> '+e2(p.time)+'</p>'+
+        (p.q?'<blockquote class="st-quote">'+e2(p.q.t)+'<cite>'+e2(p.q.src)+'</cite></blockquote>':'')+
+        '<p class="fp-warn">'+e2(p.warn)+'</p>'+
+        '<div class="st-cta"><button type="button" class="btn btn-green" data-story-lead>이 이야기로 상담 신청</button><a class="btn btn-soft" href="'+BASE+'contact.html?c='+encodeURIComponent(p.c)+'#form">사진으로 상담하기</a></div>'+
+        '<p class="st-note">발 상태에 따라 과정과 기간은 다릅니다. 사진을 보내주시면 가능한 것과 어려운 것을 정직하게 말씀드립니다.</p>'+
+        '<button type="button" class="st-back" data-back="1">← 처음부터 다시</button></div></div>';
+      sw.querySelector('[data-pane="3"]').innerHTML=h;go(3);}
+    sw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!sw.contains(b))return;
+      if(b.hasAttribute('data-p')){pi=+b.getAttribute('data-p');sw.querySelectorAll('[data-p]').forEach(function(x){x.classList.toggle('on',x===b)});sw.querySelector('[data-pain-name]').textContent=S.pains[pi].k;setTimeout(function(){go(2)},RM?0:220);}
+      else if(b.hasAttribute('data-w')){wi=+b.getAttribute('data-w');sw.querySelectorAll('[data-w]').forEach(function(x){x.classList.toggle('on',x===b)});setTimeout(result,RM?0:220);}
+      else if(b.hasAttribute('data-back')){go(+b.getAttribute('data-back'));}
+      else if(b.hasAttribute('data-story-lead')){var p=S.pains[pi],w=S.wishes[wi];if(window.AFUI)AFUI.openLead({c:p.c,tag:'[내 이야기]',note:'힘들었던 점: '+p.k+' / 다시 하고 싶은 것: '+w.label});}
+    });
   }
 })();
