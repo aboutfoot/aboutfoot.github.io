@@ -15,11 +15,11 @@
 
 ## 발 테스트 (1분 셀프 체크, 참고용이며 진단 아님)
 - [발 테스트 모음](https://aboutfoot.github.io/foot-test/index.html): 어바웃풋 로라원장이 만든 6가지 발 셀프 테스트
-- [내 발 건강 점수](https://aboutfoot.github.io/foot-test/foot-score.html): 발톱, 각질, 신발, 습관까지 10가지 질문으로 지금 내 발 상태를 점수로 보여드립니다. 가장 먼저 신경 쓸 부분도 함께 알려드려요.
-- [내성발톱 위험도 체크](https://aboutfoot.github.io/foot-test/ingrown-risk.html): 내성발톱은 발톱 깎는 방식, 꽉 끼는 신발, 발의 땀, 발톱 모양 같은 생활 요인과 함께 생기는 경우가 많습니다. 8가지 질문으로 지금 내 습관의 위험도를 확인해 보세요.
-- [발 상식 OX 퀴즈](https://aboutfoot.github.io/foot-test/ox-quiz.html): 많은 분들이 반대로 알고 계신 발 상식 8가지입니다. 문제마다 바로 정답과 이유를 알려드려요.
-- [내 신발 습관 유형](https://aboutfoot.github.io/foot-test/shoe-fit.html): 발톱이 파고드는 것도, 굳은살이 생기는 것도 신발과 이어진 경우가 많습니다. 7가지 질문으로 내 신발 습관 유형을 알아보세요.
-- [우리 부모님 발 체크](https://aboutfoot.github.io/foot-test/parents-feet.html): 부모님은 발이 불편해도 잘 말씀하지 않으십니다. 다음에 뵐 때 떠올리며 7가지 질문에 답해 보세요. 넘어짐과 이어지는 발 신호도 함께 살펴봅니다.
+- [내 발 건강 점수](https://aboutfoot.github.io/foot-test/foot-score.html): 발톱, 굳은살, 뒤꿈치까지 5가지 질문으로 지금 내 발 상태를 점수로 보여드립니다. 가장 먼저 신경 쓸 부분도 함께 알려드려요.
+- [내성발톱 위험도 체크](https://aboutfoot.github.io/foot-test/ingrown-risk.html): 내성발톱은 발톱 깎는 방식, 꽉 끼는 신발, 발의 땀, 발톱 모양 같은 생활 요인과 함께 생기는 경우가 많습니다. 5가지 질문으로 지금 내 습관의 위험도를 확인해 보세요.
+- [발 상식 OX 퀴즈](https://aboutfoot.github.io/foot-test/ox-quiz.html): 많은 분들이 반대로 알고 계신 발 상식 5가지입니다. 문제마다 바로 정답과 이유를 알려드려요.
+- [내 신발 습관 유형](https://aboutfoot.github.io/foot-test/shoe-fit.html): 발톱이 파고드는 것도, 굳은살이 생기는 것도 신발과 이어진 경우가 많습니다. 5가지 질문으로 내 신발 습관 유형을 알아보세요.
+- [우리 부모님 발 체크](https://aboutfoot.github.io/foot-test/parents-feet.html): 부모님은 발이 불편해도 잘 말씀하지 않으십니다. 다음에 뵐 때 떠올리며 5가지 질문에 답해 보세요. 넘어짐과 이어지는 발 신호도 함께 살펴봅니다.
 - [나에게 맞는 관리 찾기](https://aboutfoot.github.io/foot-test/care-match.html): 고민과 상태, 원하는 것을 고르시면 어바웃풋에서 어떤 관리부터 시작하면 좋을지, 혹은 병원이 먼저인지 알려드립니다.
 
 ## 칼럼

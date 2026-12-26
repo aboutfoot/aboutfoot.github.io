@@ -40,9 +40,9 @@
   function entryPopup(){
     if(lsGet('af_pop_hide')===today()||sessionStorage.getItem('af_pop_seen'))return;
     var m=el('<div class="af-modal af-entry" role="dialog" aria-modal="true" aria-labelledby="af-pop-t" style="display:none"><div class="af-dim" data-close></div><div class="af-box af-pop-box">'+
-      '<div class="af-pop-top"><span class="eyebrow" style="color:#e8cf9f">AboutFoot Foot Test</span><h3 id="af-pop-t">내 발, 100점 만점에<br><em>몇 점일까요?</em></h3><p>10가지 질문, 1분이면 충분합니다.<br>가장 먼저 신경 쓸 부분까지 알려드려요.</p>'+
+      '<div class="af-pop-top"><span class="eyebrow" style="color:#e8cf9f">AboutFoot Foot Test</span><h3 id="af-pop-t">내 발, 100점 만점에<br><em>몇 점일까요?</em></h3><p>5가지 질문, 30초면 충분합니다.<br>가장 먼저 신경 쓸 부분까지 알려드려요.</p>'+
       '<a class="btn btn-gold" href="'+BASE+'foot-test/foot-score.html">1분 발 건강 테스트 시작</a></div>'+
-      '<div class="af-pop-list"><a href="'+BASE+'foot-test/ingrown-risk.html"><b>내성발톱 위험도</b><small>8문항</small></a><a href="'+BASE+'foot-test/ox-quiz.html"><b>발 상식 OX 퀴즈</b><small>8문제</small></a><a href="'+BASE+'foot-test/parents-feet.html"><b>부모님 발 체크</b><small>7문항</small></a></div>'+
+      '<div class="af-pop-list"><a href="'+BASE+'foot-test/ingrown-risk.html"><b>내성발톱 위험도</b><small>5문항</small></a><a href="'+BASE+'foot-test/ox-quiz.html"><b>발 상식 OX 퀴즈</b><small>5문제</small></a><a href="'+BASE+'foot-test/parents-feet.html"><b>부모님 발 체크</b><small>5문항</small></a></div>'+
       '<div class="af-pop-ev"><b>첫 방문 이벤트</b> 사진 상담 후 방문하시는 분께 작은 감사 이벤트를 준비해 두었어요. <button type="button" class="af-pop-lead">간편 상담 신청 →</button></div>'+
       '<div class="af-pop-foot"><label><input type="checkbox" class="af-pop-today"> 오늘 하루 보지 않기</label><button type="button" data-close>닫기</button></div></div></div>');
     document.body.appendChild(m);
@@ -67,7 +67,7 @@
   function toast(){
     if(isHome||isTest||isContact||sessionStorage.getItem('af_toast'))return;
     var col=/\/column\//.test(P);
-    var t=el('<div class="af-toast" role="status"><button type="button" class="af-x" aria-label="닫기">×</button><span class="eyebrow">1분 발 테스트</span><b>'+(col?'읽고 나니 내 발이 궁금해지셨나요?':'내 발, 몇 점일까요?')+'</b><p>'+(col?'발 상식 OX 퀴즈 8문제, 몇 개나 맞히실까요?':'10가지 질문으로 지금 내 발 상태를 점수로 보여드려요.')+'</p><a class="btn btn-gold" href="'+BASE+'foot-test/'+(col?'ox-quiz':'foot-score')+'.html">테스트 하러 가기</a></div>');
+    var t=el('<div class="af-toast" role="status"><button type="button" class="af-x" aria-label="닫기">×</button><span class="eyebrow">1분 발 테스트</span><b>'+(col?'읽고 나니 내 발이 궁금해지셨나요?':'내 발, 몇 점일까요?')+'</b><p>'+(col?'발 상식 OX 퀴즈 5문제, 몇 개나 맞히실까요?':'5가지 질문으로 지금 내 발 상태를 점수로 보여드려요.')+'</p><a class="btn btn-gold" href="'+BASE+'foot-test/'+(col?'ox-quiz':'foot-score')+'.html">테스트 하러 가기</a></div>');
     var fired=false;function go(){if(fired||openModal)return;fired=true;sessionStorage.setItem('af_toast','1');document.body.appendChild(t);requestAnimationFrame(function(){t.classList.add('show')});}
     t.querySelector('.af-x').onclick=function(){t.classList.remove('show')};
     setTimeout(go,25000);
