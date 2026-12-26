@@ -41,7 +41,7 @@
     if(isContact||lsGet('af_exit_hide')===today()||sessionStorage.getItem('af_exit_seen'))return;
     var m=el('<div class="af-modal af-entry af-exit" role="dialog" aria-modal="true" aria-labelledby="af-exit-t" style="display:none"><div class="af-dim" data-close></div><div class="af-box af-pop-box">'+
       '<button type="button" class="af-x" data-close aria-label="닫기">×</button>'+
-      '<div class="af-pop-top"><span class="eyebrow" style="color:#f3f7d2">발에 진심, 어바웃풋</span><h3 id="af-exit-t">당신을 사랑합니다.<br><em>저희가 무엇을 기여할 수 있을까요?</em></h3><p>발 사진 한 장이면 충분합니다.<br>로라원장이 직접 보고 답해드립니다.</p>'+
+      '<div class="af-pop-top"><span class="eyebrow" style="color:#f3f7d2">발에 진심, 어바웃풋</span><h3 id="af-exit-t">당신을 사랑합니다.<br><em>저희가 무엇을 기여할 수 있을까요?</em></h3><p>발 사진 한 장이면 충분합니다.<br>로라원장이 직접 보고 답해드립니다.</p><p class="af-exit-cp">지금 상담 신청하면 <b>첫 관리 5,000원 할인쿠폰</b></p>'+
       '<a class="btn btn-red" href="'+BASE+'contact.html#form">사진으로 상담하기</a></div>'+
       '<div class="af-pop-list"><a href="'+BASE+'foot-test/index.html"><b>1분 발 테스트</b><small>5문항</small></a><a href="#" class="af-exit-lead"><b>간편 상담</b><small>연락처만</small></a><a href="tel:055-256-7396"><b>전화 상담</b><small>055-256-7396</small></a></div>'+
       '<p class="af-exit-info">화–금 10:00–19:00 · 토 09:00–15:00 · 일·월 휴무<br>마산야구장 옆 다이노스빌딩 2층</p>'+
@@ -129,6 +129,11 @@
     });
   }
 
+  // 상담 신청 쿠폰 (첫 관리 5,000원)
+  function couponCard(code,name){var d=new Date(Date.now()+30*864e5);var until=d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate();
+    return '<span class="af-cp"><span class="af-cp-l"><small>ABOUTFOOT COUPON</small><b>5,000<i>원</i></b><em>첫 관리 할인</em></span><span class="af-cp-r"><small>쿠폰 번호</small><strong>'+code+'</strong><span>'+until+'까지 · 1인 1회 · 다른 할인과 중복 불가</span><span>관리 받으실 때 쿠폰 번호나 성함을 말씀해 주세요. 이 화면을 캡처해 두시면 편해요.</span></span></span>';}
+  document.querySelectorAll('form.lead-form').forEach(function(f){if(f.querySelector('.af-cp-badge'))return;var b=document.createElement('div');b.className='af-cp-badge';b.innerHTML='상담 신청하면 <b>첫 관리 5,000원 할인쿠폰</b>을 바로 드려요';f.insertBefore(b,f.firstChild);});
+
   // 상담 신청 폼
   document.querySelectorAll('form.lead-form').forEach(function(f){
     f.addEventListener('submit',async function(ev){
@@ -144,10 +149,11 @@
       var photos=[];
       var fi=f.querySelector('input[type=file]');
       if(fi&&fi.files.length){for(var k=0;k<Math.min(3,fi.files.length);k++){var p=await resize(fi.files[k]);if(p)photos.push(p);}}
+      var cpCode='AF5000-'+Math.random().toString(36).slice(2,6).toUpperCase();
       var data={
         name:name, phone:f.phone.value.trim(), concern:concerns,
         type:(f.type_&&f.type_.value)||'방문 상담', time:(f.time&&f.time.value)||'', region:(f.region&&f.region.value)||'',
-        message:(f.message&&f.message.value)||'', page:location.pathname,
+        message:(((f.message&&f.message.value)||'')+'\n[쿠폰] '+cpCode+' (첫 관리 5,000원 할인)').trim(), coupon:cpCode, page:location.pathname,
         source:sessionStorage.getItem('af_src')||'', referrer:sessionStorage.getItem('af_ref')||'',
         landing:sessionStorage.getItem('af_land')||'', utm:sessionStorage.getItem('af_utm')||'',
         ua:navigator.userAgent, photos:photos,
@@ -158,7 +164,9 @@
         await fetch(window.AF_ENDPOINT,{method:'POST',body:JSON.stringify(data)});
         f.reset();
         msg.style.color='var(--green)';
-        msg.innerHTML='상담 신청이 접수되었습니다. 접수 안내 문자를 보내드렸어요.<br>로라원장이 직접 확인하고 영업시간 안에 연락드릴게요. 급하시면 055-256-7396 으로 전화 주세요.';
+        msg.innerHTML='상담 신청이 접수되었습니다. 로라원장이 직접 확인하고 영업시간 안에 연락드릴게요.'+couponCard(cpCode,name);
+        try{localStorage.setItem('af_coupon',JSON.stringify({code:cpCode,at:Date.now()}));}catch(_){}
+        if(window.gtag){gtag('event','coupon_issued',{coupon:cpCode});}
         if(window.gtag){gtag('event','generate_lead',{concern:concerns});}
       }catch(e){
         msg.style.color='#c0392b';

@@ -877,3 +877,22 @@ nav.gnb a.nav-test::after{background:var(--red)!important;color:#fff!important}
  .fg-head{flex-direction:column;align-items:flex-start}
  .fg-q{min-height:260px}
 }
+
+/* ===== 상담 신청 쿠폰 ===== */
+.af-cp-badge{display:flex;align-items:center;gap:8px;background:var(--red-l);color:var(--red-d);border:1px dashed var(--red);border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:16px;line-height:1.45}
+.af-cp-badge::before{content:"%";flex:none;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+.af-cp-badge b{font-weight:800}
+.af-cp{display:flex;margin-top:14px;border-radius:14px;overflow:hidden;border:1.5px dashed var(--red);background:#fff;color:var(--ink);text-align:left}
+.af-cp-l{flex:none;width:120px;background:var(--red);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 8px;gap:2px}
+.af-cp-l small{font-size:9px;letter-spacing:.14em;opacity:.85}
+.af-cp-l b{font-size:28px;font-weight:800;line-height:1.1}
+.af-cp-l b i{font-style:normal;font-size:15px;margin-left:1px}
+.af-cp-l em{font-style:normal;font-size:12px;font-weight:600}
+.af-cp-r{display:flex;flex-direction:column;gap:4px;padding:12px 14px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.af-cp-r small{font-size:11px;letter-spacing:.08em;color:var(--muted)}
+.af-cp-r strong{font-size:20px;letter-spacing:.06em;color:var(--ink);font-weight:800}
+.af-exit-cp{display:inline-block;margin:-4px 0 16px!important;padding:6px 12px;border-radius:999px;background:#fff;color:var(--red-d)!important;font-size:14px!important}
+.af-exit-cp b{font-weight:800}
+.hero-cp{margin-top:12px;font-size:14px;color:var(--red-d)}
+.hero-cp b{font-weight:800}
+@media (max-width:480px){.af-cp-l{width:96px}.af-cp-l b{font-size:22px}}
