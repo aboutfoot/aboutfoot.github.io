@@ -41,7 +41,7 @@
     if(isContact||lsGet('af_exit_hide')===today()||sessionStorage.getItem('af_exit_seen'))return;
     var m=el('<div class="af-modal af-entry af-exit" role="dialog" aria-modal="true" aria-labelledby="af-exit-t" style="display:none"><div class="af-dim" data-close></div><div class="af-box af-pop-box">'+
       '<button type="button" class="af-x" data-close aria-label="닫기">×</button>'+
-      '<div class="af-pop-top"><span class="eyebrow" style="color:#f3f7d2">발에 진심, 어바웃풋</span><h3 id="af-exit-t">당신을 사랑합니다.<br><em>저희가 무엇을 기여할 수 있을까요?</em></h3><p>발 사진 한 장이면 충분합니다.<br>로라원장이 직접 보고 답해드립니다.</p><p class="af-exit-cp">지금 상담 신청하면 <b>첫 관리 5,000원 할인쿠폰</b></p>'+
+      '<div class="af-pop-top"><span class="eyebrow" style="color:#f3f7d2">발에 진심, 어바웃풋</span><h3 id="af-exit-t">당신을 사랑합니다.<br><em>제가 무엇을 기여할 수 있을까요?</em></h3><p>발 사진 한 장이면 충분합니다.<br>로라원장이 직접 보고 답해드립니다.</p><p class="af-exit-cp">지금 상담 신청하면 <b>첫 관리 5,000원 할인쿠폰</b></p>'+
       '<a class="btn btn-red" href="'+BASE+'contact.html#form">사진으로 상담하기</a></div>'+
       '<div class="af-pop-list"><a href="'+BASE+'foot-test/index.html"><b>1분 발 테스트</b><small>5문항</small></a><a href="#" class="af-exit-lead"><b>간편 상담</b><small>연락처만</small></a><a href="tel:055-256-7396"><b>전화 상담</b><small>055-256-7396</small></a></div>'+
       '<p class="af-exit-info">화–금 10:00–19:00 · 토 09:00–15:00 · 일·월 휴무<br>마산야구장 옆 다이노스빌딩 2층</p>'+
