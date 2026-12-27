@@ -135,7 +135,7 @@
 
   // 상담 신청 쿠폰 (첫 관리 5,000원)
   function couponCard(code,name){var d=new Date(Date.now()+30*864e5);var until=d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate();
-    return '<span class="af-cp"><span class="af-cp-l"><small>ABOUTFOOT COUPON</small><b>5,000<i>원</i></b><em>첫 관리 할인</em></span><span class="af-cp-r"><small>쿠폰 번호</small><strong>'+code+'</strong><span>'+until+'까지 · 1인 1회 · 다른 할인과 중복 불가</span><span>관리 받으실 때 쿠폰 번호나 성함을 말씀해 주세요. 이 화면을 캡처해 두시면 편해요.</span></span></span>';}
+    return '<span class="af-cp"><span class="af-cp-l"><small>ABOUTFOOT COUPON</small><b>5,000<i>원</i></b><em>첫 관리 할인</em></span><span class="af-cp-r"><small>쿠폰 번호</small><strong>'+code+'</strong><span>'+until+'까지 · 1인 1회 · 다른 이벤트 할인과 중복 적용 불가</span><span>관리 받으실 때 쿠폰 번호나 성함을 말씀해 주세요. 이 화면을 캡처해 두시면 편해요.</span></span></span>';}
   document.querySelectorAll('form.lead-form').forEach(function(f){if(f.querySelector('.af-cp-badge'))return;var b=document.createElement('div');b.className='af-cp-badge';b.innerHTML='상담 신청하면 <b>첫 관리 5,000원 할인쿠폰</b>을 바로 드려요';f.insertBefore(b,f.firstChild);});
 
   // 상담 신청 폼
